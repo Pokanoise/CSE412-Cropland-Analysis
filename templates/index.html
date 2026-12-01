@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cropland Analysis Agent Database</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark">Cropland Analysis Agent Database</span>
+      <span class="tagline">Ask about cropland. The agent writes the SQL.</span>
+    </div>
+    <div class="engine">
+      {% if model_ready %}
+      <span class="pill pill-live">Gemini agent active</span>
+      {% else %}
+      <span class="pill pill-offline">Offline planner</span>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="ask">
+    <form id="ask-form">
+      <textarea id="question" rows="2" placeholder="Ask a question about cropland, for example where the field map disagrees with national statistics."></textarea>
+      <button type="submit" id="ask-button">Ask</button>
+    </form>
+    <div class="examples">
+      <span class="examples-label">Try one:</span>
+      {% for example in examples %}
+      <button class="chip" type="button">{{ example }}</button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="status" class="status" hidden></section>
+
+  <section id="result" class="result" hidden>
+    <div class="answer-card">
+      <div class="answer-head">
+        <h2>Answer</h2>
+        <div id="datasets" class="datasets"></div>
+      </div>
+      <p id="answer-text" class="answer-text"></p>
+      <div id="verify" class="verify"></div>
+    </div>
+
+    <div class="panel">
+      <h3>How the agent worked</h3>
+      <ol id="trace" class="trace"></ol>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>SQL the agent ran</h3>
+        <span id="mode-note" class="mode-note"></span>
+      </div>
+      <pre id="sql" class="sql"></pre>
+    </div>
+
+    <div class="panel">
+      <h3>Result</h3>
+      <div id="table-wrap" class="table-wrap"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    Natural-language agent over PostgreSQL with PostGIS.
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
